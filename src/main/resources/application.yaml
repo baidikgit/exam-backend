@@ -1,0 +1,20 @@
+spring:
+  application.name: exam-backend
+  profiles.default: api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/exam
+    username: exam
+    password: exam
+  jpa:
+    hibernate.ddl-auto: validate   # Flyway owns the schema
+    open-in-view: false
+  data.redis:
+    host: localhost
+    port: 6379
+  kafka.bootstrap-servers: localhost:9092
+management.endpoints.web.exposure.include: health
+
+---
+# The grader runs as a second process, so it needs its own port
+spring.config.activate.on-profile: grader
+server.port: 8081
